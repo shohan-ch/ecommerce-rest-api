@@ -64,7 +64,9 @@ export class CategoryService {
     let updateData = image
       ? {
           ...rest,
-          image: "/uploads/images/categories/" + image.filename,
+          image: image.filename
+            ? "/uploads/images/categories/" + image.filename
+            : null,
         }
       : { ...rest };
 
