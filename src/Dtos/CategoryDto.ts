@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Category } from "../Models/Category";
 import { IsExist } from "../Utils/decorators/IsExist";
 
@@ -11,8 +11,8 @@ export class CreateCategoryDto {
   name: string;
 
   @IsOptional()
-  @IsString()
-  status: string;
+  @IsNumber()
+  status: number;
 }
 
 export class UpdateCategoryDto extends CreateCategoryDto {

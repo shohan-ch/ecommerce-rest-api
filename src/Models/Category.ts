@@ -23,14 +23,10 @@ export class Category {
   image: string;
 
   @Column({
-    type: "bit",
-    default: "1",
-    transformer: {
-      to: (value: number) => String(value),
-      from: (value: string) => Number(value),
-    },
+    type: "smallint",
+    default: 1,
   })
-  status: string;
+  status: number;
 
   @CreateDateColumn({ type: "timestamp" })
   createdAt: Date;

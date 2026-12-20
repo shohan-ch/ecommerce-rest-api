@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { Banner } from "../Models/Banner";
 import { IsExist } from "../Utils/decorators/IsExist";
 
@@ -15,8 +15,8 @@ export class CreateBannerDto {
   link: string;
 
   @IsOptional()
-  @IsString()
-  status: string;
+  @IsNumber()
+  status: number;
 }
 
 export class UpdateBannerDto extends CreateBannerDto {

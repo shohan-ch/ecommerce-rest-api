@@ -21,10 +21,10 @@ export class Banner {
   image: string;
 
   @Column({
-    type: "bit",
-    default: "1",
+    type: "smallint",
+    default: 1,
   })
-  status: string;
+  status: number;
 
   @CreateDateColumn({ type: "timestamp" })
   createdAt: Date;

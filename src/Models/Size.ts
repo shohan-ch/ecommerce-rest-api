@@ -20,12 +20,8 @@ export class Size {
   variants: ProductVariant[];
 
   @Column({
-    type: "bit",
+    type: "smallint",
     default: 1,
-    transformer: {
-      to: (value: number) => String(value),
-      from: (value: string) => Number(value),
-    },
   })
   status: number = 1;
 

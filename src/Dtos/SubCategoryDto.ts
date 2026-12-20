@@ -16,7 +16,7 @@ export class CreateSubCategoryDto {
 
   @IsOptional()
   @IsNumber()
-  status: string;
+  status: number;
 }
 
 export class UpdateSubCategoryDto extends CreateSubCategoryDto {

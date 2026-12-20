@@ -75,7 +75,7 @@ export class CategoryService {
     return await this.CategoryRepository.delete({ id: paramId });
   }
 
-  async statusChange(data: { ids: number[]; status: string }) {
+  async statusChange(data: { ids: number[]; status: number }) {
     return await this.CategoryRepository.update(
       { id: In(data.ids) },
       { status: data.status },

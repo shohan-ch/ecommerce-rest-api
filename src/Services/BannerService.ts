@@ -74,7 +74,7 @@ export class BannerService {
     return await this.BannerRepository.delete({ id: paramId });
   }
 
-  async statusChange(data: { ids: number[]; status: string }) {
+  async statusChange(data: { ids: number[]; status: number }) {
     return await this.BannerRepository.update(
       { id: In(data.ids) },
       { status: data.status },

@@ -48,8 +48,8 @@ export class ProductVariant {
   price: number;
 
   @Column({
-    type: "bit",
-    default: "1",
+    type: "smallint",
+    default: 1,
   })
   status: string;
 

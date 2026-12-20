@@ -62,7 +62,7 @@ export class ProductController {
   }
 
   @Post("/status-change")
-  statusChange(@Body() body: { ids: number[]; status: string }) {
+  statusChange(@Body() body: { ids: number[]; status: number }) {
     return this.BannerService.statusChange(body);
   }
 }
