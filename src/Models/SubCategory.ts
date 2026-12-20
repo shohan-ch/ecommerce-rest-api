@@ -23,10 +23,10 @@ export class SubCategory {
   categoryId: number;
 
   @Column({
-    type: "bit",
-    default: "1",
+    type: "smallint",
+    default: 1,
   })
-  status: string;
+  status: Number;
 
   @CreateDateColumn({ type: "timestamp" })
   createdAt: Date;

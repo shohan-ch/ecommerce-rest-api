@@ -12,10 +12,10 @@ export class CreateSubCategoryDto {
 
   @IsNumber()
   @IsNotEmpty()
-  SubcategoryId: number;
+  categoryId: number;
 
   @IsOptional()
-  @IsString()
+  @IsNumber()
   status: string;
 }
 

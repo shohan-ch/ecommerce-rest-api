@@ -25,6 +25,10 @@ export class Category {
   @Column({
     type: "bit",
     default: "1",
+    transformer: {
+      to: (value: number) => String(value),
+      from: (value: string) => Number(value),
+    },
   })
   status: string;
 

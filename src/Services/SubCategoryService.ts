@@ -35,14 +35,7 @@ export class SubCategoryService {
     });
   }
 
-  async create(data: CreateSubCategoryDto, image: Express.Multer.File) {
-    if (!image) {
-      throw fileValidationError({
-        property: "image",
-        constraint: "isNotEmpty",
-        message: "Image should not be empty.",
-      });
-    }
+  async create(data: CreateSubCategoryDto) {
     let subcategory = this.SubCategoryRepository.create({
       ...data,
     });

@@ -51,7 +51,7 @@ export class SubCategoryController {
     @Body()
     body: CreateSubCategoryDto,
   ) {
-    return this.SubCategoryService.create(body, image);
+    return this.SubCategoryService.create(body);
   }
 
   @Put("/:id")
