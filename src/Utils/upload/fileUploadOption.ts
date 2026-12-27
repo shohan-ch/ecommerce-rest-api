@@ -21,7 +21,7 @@ export const fileUploadOptions = (options: OptionsType): Options => {
   return {
     storage: multer.diskStorage({
       destination: (_req, file, cb) => {
-        // console.log(file, "f");
+        // console.log(file, "file in multer option");
         let directory = path.join(
           __dirname,
           "../../../public/uploads",
