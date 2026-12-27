@@ -7,6 +7,7 @@ import {
   Post,
   Put,
   UploadedFile,
+  UploadedFiles,
 } from "routing-controllers";
 import { Inject, Service } from "typedi";
 import { CreateBannerDto, UpdateBannerDto } from "../Dtos/BannerDto";
@@ -25,18 +26,29 @@ export class ProductController {
 
   @Post("/")
   create(
-    @UploadedFile("image", {
+    @UploadedFiles("images", {
       options: fileUploadOptions({
         directoryPath: "images/banners",
         maxFileSize: 1,
         fileType: "image",
       }),
     })
-    image: any,
+    images: any,
+    // @UploadedFiles("images", {
+    //   options: fileUploadOptions({
+    //     directoryPath: "images/banners",
+    //     maxFileSize: 1,
+    //     fileType: "image",
+    //   }),
+    // })
+    // videos: any,
     @Body()
-    body: CreateBannerDto,
+    body: any,
   ) {
-    return this.BannerService.create(body, image);
+    console.log(body, "bdy");
+    console.log(JSON.parse(body.variations), "variations");
+    return "OK";
+    // return this.BannerService.create(body, images);
   }
 
   @Put("/:id")
