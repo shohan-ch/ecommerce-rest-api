@@ -41,7 +41,8 @@ export class UploadController {
     let isExist = existsSync(path.join(__dirname, "../../public", filePath));
     if (isExist) {
       unlinkSync(path.join(__dirname, "../../public", filePath));
+      return true;
     }
-    return true;
+    return false;
   }
 }
