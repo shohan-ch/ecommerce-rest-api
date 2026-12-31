@@ -15,8 +15,12 @@ import { Inject, Service } from "typedi";
 import { CreateBannerDto, UpdateBannerDto } from "../Dtos/BannerDto";
 import { BannerService } from "../Services/BannerService";
 import { fileUploadOptions } from "../Utils/upload/fileUploadOption";
-import multer from "multer";
+import multer, { MulterError } from "multer";
 import { Request } from "express";
+import { unlinkSync } from "fs";
+import { unlink } from "node:fs/promises";
+import path from "path";
+import deleteOversizedFiles from "../helpers/deleteOversizedFiles";
 
 @JsonController("/admin/products")
 @Service()
@@ -39,14 +43,23 @@ export class ProductController {
       { name: "videos", maxCount: 5 },
     ]),
   )
-  create(
+  async create(
     @Body()
     body: any,
     @Req() req: Request,
   ) {
-    console.log("BODY:", body);
+    let files = req.files as {
+      images?: Express.Multer.File[];
+      videos?: Express.Multer.File[];
+    };
 
-    console.log(req.files, "FILE");
+    const allFiles = [...(files?.images ?? []), ...(files?.videos ?? [])];
+
+    let isValid = await deleteOversizedFiles(allFiles);
+    console.log(isValid);
+
+    // const { images, videos } = files;
+
     // console.log("IMAGES:", images ?? []);
     // console.log("VIDEOS:", videos ?? []);
     // console.log(
