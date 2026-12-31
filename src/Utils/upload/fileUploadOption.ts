@@ -5,23 +5,18 @@ import { BadRequestError, NotFoundError } from "routing-controllers";
 
 type OptionsType = {
   directoryPath: string;
-  fileType?: "image" | undefined;
+  // fileType?: "image" | undefined;
   isCreateSubDirectory?: boolean;
   maxFileSize?: number;
 };
 
 export const fileUploadOptions = (options: OptionsType): Options => {
-  const {
-    directoryPath,
-    fileType = undefined,
-    isCreateSubDirectory = false,
-    maxFileSize,
-  } = options;
+  const { directoryPath, isCreateSubDirectory = false, maxFileSize } = options;
 
   return {
     storage: multer.diskStorage({
       destination: (_req, file, cb) => {
-        // console.log(file, "file in multer option");
+        console.log(file, "file in multer option");
         let directory = path.join(
           __dirname,
           "../../../public/uploads",
@@ -35,7 +30,6 @@ export const fileUploadOptions = (options: OptionsType): Options => {
       },
 
       filename: (_req, file, cb) => {
-        // console.log(file, "ff");
         let extension = file.mimetype.split("/")[1];
         let fileName = Date.now() + "." + extension;
         cb(null, fileName);
@@ -44,21 +38,23 @@ export const fileUploadOptions = (options: OptionsType): Options => {
     limits: {
       fileSize: maxFileSize ? 1024 * 1024 * maxFileSize : undefined, // max 1mb default allow to upload
     },
+
     fileFilter: (req, file, cb) => {
-      // console.log(file, "filefilter");
-      let allowedTypes: string[] = [];
+      const fileType = file.mimetype.split("/")[0];
+      const extension = file.mimetype.split("/")[1];
+      let allowedExtensions: string[] = [];
       if (fileType === "image") {
-        allowedTypes = ["jpg", "jpeg", "png"];
+        allowedExtensions = ["jpg", "jpeg", "png"];
+      }
+      if (fileType === "video") {
+        allowedExtensions = ["mp4"];
       }
 
-      if (
-        fileType !== undefined &&
-        !allowedTypes.includes(file.mimetype.split("/")[1])
-      ) {
+      if (!allowedExtensions.includes(extension)) {
         cb(new MulterError("LIMIT_FIELD_KEY", file.fieldname));
-      } else {
-        cb(null, true);
       }
+
+      cb(null, true);
     },
   };
 };

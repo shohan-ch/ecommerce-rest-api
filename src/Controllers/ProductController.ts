@@ -6,13 +6,17 @@ import {
   Param,
   Post,
   Put,
+  Req,
   UploadedFile,
   UploadedFiles,
+  UseBefore,
 } from "routing-controllers";
 import { Inject, Service } from "typedi";
 import { CreateBannerDto, UpdateBannerDto } from "../Dtos/BannerDto";
 import { BannerService } from "../Services/BannerService";
 import { fileUploadOptions } from "../Utils/upload/fileUploadOption";
+import multer from "multer";
+import { Request } from "express";
 
 @JsonController("/admin/products")
 @Service()
@@ -25,30 +29,31 @@ export class ProductController {
   }
 
   @Post("/")
-  create(
-    @UploadedFiles("images", {
-      options: fileUploadOptions({
-        directoryPath: "images/banners",
-        maxFileSize: 1,
-        fileType: "image",
+  @UseBefore(
+    multer(
+      fileUploadOptions({
+        directoryPath: "images/products",
       }),
-    })
-    images: any,
-    // @UploadedFiles("images", {
-    //   options: fileUploadOptions({
-    //     directoryPath: "images/banners",
-    //     maxFileSize: 1,
-    //     fileType: "image",
-    //   }),
-    // })
-    // videos: any,
+    ).fields([
+      { name: "images", maxCount: 5 },
+      { name: "videos", maxCount: 5 },
+    ]),
+  )
+  create(
     @Body()
     body: any,
+    @Req() req: Request,
   ) {
-    console.log(body, "bdy");
-    console.log(JSON.parse(body.variations), "variations");
+    console.log("BODY:", body);
+
+    console.log(req.files, "FILE");
+    // console.log("IMAGES:", images ?? []);
+    // console.log("VIDEOS:", videos ?? []);
+    // console.log(
+    //   body.variations ? JSON.parse(body.variations) : [],
+    //   "variations",
+    // );
     return "OK";
-    // return this.BannerService.create(body, images);
   }
 
   @Put("/:id")
@@ -57,7 +62,6 @@ export class ProductController {
       options: fileUploadOptions({
         directoryPath: "images/banners",
         maxFileSize: 1,
-        fileType: "image",
       }),
     })
     image: any,

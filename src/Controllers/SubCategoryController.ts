@@ -44,7 +44,6 @@ export class SubCategoryController {
       options: fileUploadOptions({
         directoryPath: "images/categories",
         maxFileSize: 1,
-        fileType: "image",
       }),
     })
     image: any,
@@ -60,7 +59,6 @@ export class SubCategoryController {
       options: fileUploadOptions({
         directoryPath: "images/categories",
         maxFileSize: 1,
-        fileType: "image",
       }),
     })
     image: any,

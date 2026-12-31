@@ -29,7 +29,6 @@ export class BannerController {
       options: fileUploadOptions({
         directoryPath: "images/banners",
         maxFileSize: 1,
-        fileType: "image",
       }),
     })
     image: any,
@@ -45,7 +44,6 @@ export class BannerController {
       options: fileUploadOptions({
         directoryPath: "images/banners",
         maxFileSize: 1,
-        fileType: "image",
       }),
     })
     image: any,
