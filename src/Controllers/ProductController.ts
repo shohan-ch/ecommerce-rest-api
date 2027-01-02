@@ -21,6 +21,7 @@ import { unlinkSync } from "fs";
 import { unlink } from "node:fs/promises";
 import path from "path";
 import deleteOversizedFiles from "../helpers/deleteOversizedFiles";
+import { CreateProductDto } from "../Dtos/ProductDto";
 
 @JsonController("/admin/products")
 @Service()
@@ -33,39 +34,12 @@ export class ProductController {
   }
 
   @Post("/")
-  @UseBefore(
-    multer(
-      fileUploadOptions({
-        directoryPath: "images/products",
-      }),
-    ).fields([
-      { name: "images", maxCount: 5 },
-      { name: "videos", maxCount: 5 },
-    ]),
-  )
   async create(
     @Body()
-    body: any,
-    @Req() req: Request,
+    body: CreateProductDto,
   ) {
-    let files = req.files as {
-      images?: Express.Multer.File[];
-      videos?: Express.Multer.File[];
-    };
+    console.log(body, "VDO");
 
-    const allFiles = [...(files?.images ?? []), ...(files?.videos ?? [])];
-
-    let isValid = await deleteOversizedFiles(allFiles);
-    console.log(isValid);
-
-    // const { images, videos } = files;
-
-    // console.log("IMAGES:", images ?? []);
-    // console.log("VIDEOS:", videos ?? []);
-    // console.log(
-    //   body.variations ? JSON.parse(body.variations) : [],
-    //   "variations",
-    // );
     return "OK";
   }
 
